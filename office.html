@@ -129,6 +129,7 @@
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)) return;
     if (e.data && e.data.inca === 'ready') { ready = true; clearTimeout(rtimer); }
+    if (e.data && e.data.inca === 'reload') { location.reload(); }   // หลังบ้านมีเวอร์ชันใหม่ → โหลดหน้าแอปใหม่ทั้งหน้า
   });
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
